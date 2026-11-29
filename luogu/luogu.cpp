@@ -824,10 +824,35 @@ int main() {
         }
     }
     int temp = 0;
-    int ma[22][22] = {0};
+    int ma[22][404] = {0};
     for (int i = 0; i < (m * n); i++) {
-        for (int j = 0; j < time[step[i]][temp]; j++) {
-            ma[machine[step[i]][temp]][j] = step[i];
+        for (int k = 0; k < 22; k++) {
+            for (int j = 0; j < 22; j++) {
+                if (ma[i][k] == step[i]) {
+                    temp++;
+                    for (int z = k; z < time[step[i]][temp] + k; z++) {
+                        ma[machine[step[i]][temp]][z] = step[i];
+                        temp++;
+                    }
+                } else {
+                    // 遍历机器对应表有没有空闲时间
+                    temp = 0;
+                    for (int d = 0; d < 22; d++) {
+                        int x = 0;
+                        while (ma[machine[step[i]][temp]][d] == 0) {
+                            x++;
+                            if (x == time[step[i]][temp]) {
+                                for (int z = d - x; z < time[step[i]][temp] + d - x; z++) {
+                                    ma[machine[step[i]][temp]][z] = step[i];
+                                    temp++;
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
+    // 输出
 }

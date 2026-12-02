@@ -798,60 +798,119 @@
 
 // P1065 [NOIP 2006 提高组] 作业调度方案
 
+// #include <iostream>
+//
+// using namespace std;
+//
+// int main() {
+//     // 输入
+//     int m = 0;
+//     int n = 0;
+//     cin >> m >> n;
+//     int step[404] = {0};
+//     for (int i = 0; i < (m * n); i++) {
+//         cin >> step[i];
+//     }
+//     int machine[22][22] = {0};
+//     for (int i = 0; i < n; i++) {
+//         for (int j = 0; j < m; j++) {
+//             cin >> machine[i][j];
+//         }
+//     }
+//     int time[22][22] = {0};
+//     for (int i = 0; i < n; i++) {
+//         for (int j = 0; j < m; j++) {
+//             cin >> time[i][j];
+//         }
+//     }
+//     int temp = 0;
+//     int ma[22][8000] = {0}; //?
+//     for (int i = 0; i < (m * n); i++) {
+//         for (int k = 0; k < 22; k++) {
+//             for (int j = 0; j < 22; j++) {
+//                 if (ma[i][k] == step[i]) {
+//                     temp++;
+//                     for (int z = k; z < time[step[i]][temp] + k; z++) {
+//                         ma[machine[step[i]][temp]][z] = step[i];
+//                         temp++;
+//                     }
+//                 } else {
+//                     // 遍历机器对应表有没有空闲时间
+//                     temp = 0;
+//                     for (int d = 0; d < 22; d++) {
+//                         int x = 0;
+//                         while (ma[machine[step[i]][temp]][d] == 0) {
+//                             x++;
+//                             if (x == time[step[i]][temp]) {
+//                                 for (int z = d - x; z < time[step[i]][temp] + d - x; z++) {
+//                                     ma[machine[step[i]][temp]][z] = step[i];
+//                                     temp++;
+//                                 }
+//                                 break;
+//                             }
+//                         }
+//                     }
+//                 }
+//             }
+//         }
+//     }
+//     // 输出
+// }
+
 #include <iostream>
 
 using namespace std;
 
 int main() {
     // 输入
-    int m = 0;
-    int n = 0;
+    int m = 0; // 工序数量
+    int n = 0; // 工件数量
     cin >> m >> n;
-    int step[404] = {0};
+    int step[404] = {0}; // 工件顺序
     for (int i = 0; i < (m * n); i++) {
         cin >> step[i];
     }
-    int machine[22][22] = {0};
+    int machine[22][22] = {0}; // [工件号][工序所用机器]
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             cin >> machine[i][j];
         }
     }
-    int time[22][22] = {0};
+    int time[22][22] = {0}; // [工件号][工序所用时间]
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             cin >> time[i][j];
         }
     }
-    int temp = 0;
-    int ma[22][404] = {0};
+    // 建表
+    int schedule[22][8000] = {0}; //[机器码][时间图]
+    // 遍历顺序表,逐个处理
     for (int i = 0; i < (m * n); i++) {
-        for (int k = 0; k < 22; k++) {
-            for (int j = 0; j < 22; j++) {
-                if (ma[i][k] == step[i]) {
-                    temp++;
-                    for (int z = k; z < time[step[i]][temp] + k; z++) {
-                        ma[machine[step[i]][temp]][z] = step[i];
-                        temp++;
+        int count = 0;
+        for (int j = 0; j < i; j++) {
+            if (step[j] == step[i]) {
+                count++; // 看目前为工序几:为数组下标值
+            }
+        }
+        if (count == 0) { // 工序1
+            // schedule里找位置
+            int t = 0;
+            for (int j = 0; j < 8000; j++) {
+                if (schedule[machine[step[i]][0]][j] == 0) {
+                    t++;
+                    if (schedule[machine[step[i]][0]][j] != 0) {
+                        t = 0;
                     }
-                } else {
-                    // 遍历机器对应表有没有空闲时间
-                    temp = 0;
-                    for (int d = 0; d < 22; d++) {
-                        int x = 0;
-                        while (ma[machine[step[i]][temp]][d] == 0) {
-                            x++;
-                            if (x == time[step[i]][temp]) {
-                                for (int z = d - x; z < time[step[i]][temp] + d - x; z++) {
-                                    ma[machine[step[i]][temp]][z] = step[i];
-                                    temp++;
-                                }
-                                break;
-                            }
+                    if (t == time[step[i]][0]) {
+                        for (int z = j - t + 1; z <= j; z++) {
+                            schedule[machine[step[i]][0]][z] = step[i];
                         }
+                        break;
                     }
                 }
             }
+        } else { // 其他工序
+            // 找之前工序最后出现的位置
         }
     }
     // 输出

@@ -858,116 +858,122 @@
 // }
 
 // #include <algorithm>
+// #include <iostream>
+//
+// using namespace std;
+//
+// int main() {
+//     // 输入
+//     int m = 0; // 工序数量
+//     int n = 0; // 工件数量
+//     cin >> m >> n;
+//     int step[404] = {0}; // 工件顺序
+//     for (int i = 0; i < (m * n); i++) {
+//         cin >> step[i];
+//     }
+//     int machine[22][22] = {0}; // [工件号][工序所用机器]
+//     for (int i = 0; i < n; i++) {
+//         for (int j = 0; j < m; j++) {
+//             cin >> machine[i][j];
+//         }
+//     }
+//     int time[22][22] = {0}; // [工件号][工序所用时间]
+//     for (int i = 0; i < n; i++) {
+//         for (int j = 0; j < m; j++) {
+//             cin >> time[i][j];
+//         }
+//     }
+//     int maxtime = 0; // 所见过的最大时间
+//     // 建表
+//     int schedule[22][8000] = {0}; //[机器码][时间图]
+//     // 遍历顺序表,逐个处理
+//     for (int i = 0; i < (m * n); i++) {
+//         int count = 0;
+//         for (int j = 0; j < i; j++) {
+//             if (step[j] == step[i]) {
+//                 count++; // 看目前为工序几:为数组下标值
+//             }
+//         }
+//         if (count == 0) { // 工序1
+//             // schedule里找位置
+//             int t = 0;
+//             for (int j = 0; j < 8000; j++) {
+//                 if (schedule[machine[step[i] - 1][0] - 1][j] == 0) {
+//                     t++;
+//                     if (t == time[step[i] - 1][0]) {
+//                         for (int z = j - t + 1; z <= j; z++) {
+//                             schedule[machine[step[i] - 1][0] - 1][z] = step[i];
+//                             if (z > maxtime)
+//                                 maxtime = z;
+//                         }
+//                         break;
+//                     }
+//                 }
+//                 if (schedule[machine[step[i] - 1][0] - 1][j] != 0) {
+//                     t = 0;
+//                 }
+//             }
+//         } else { // 其他工序
+//             // 遍历找之前工序最后出现的位置
+//             int t1 = 0;                    // 最后出现的时间
+//             for (int x = 0; x < 22; x++) { // 用来记录第几个机器
+//                 for (int j = 0; j < maxtime + 1; j++) {
+//                     if (schedule[x][j] == step[i]) {
+//                         if (j >= t1) {
+//                             t1 = j;
+//                         }
+//                     }
+//                 }
+//             }
+//             // 找到最后出现的机器对应的工序
+//             // for (int j = 0; j < 22; j++) {
+//             //     if (machine[step[i] - 1][j] == count + 1) {
+//             //         count = j; // 实际工序
+//             //     }
+//             // }
+//             // 找位置
+//             int t = 0;
+//             for (int j = t1 + 1; j < 8000; j++) {
+//                 if (schedule[machine[step[i] - 1][count] - 1][j] == 0) {
+//                     t++;
+//                     if (t == time[step[i] - 1][count]) {
+//                         for (int z = j - t + 1; z <= j; z++) {
+//                             schedule[machine[step[i] - 1][count] - 1][z] = step[i];
+//                             if (z > maxtime)
+//                                 maxtime = z;
+//                         }
+//                         break;
+//                     }
+//                 }
+//                 if (schedule[machine[step[i] - 1][count] - 1][j] != 0) {
+//                     t = 0;
+//                 }
+//             }
+//         }
+//     }
+//     // 输出
+//     cout << maxtime + 1;
+//     // int timelist[22] = {0};
+//     // for (int i = 0; i < 22; i++) {
+//     //     for (int j = 8000; j > 0; j--) {
+//     //         if (schedule[i][j] != 0) {
+//     //             timelist[i] = j;
+//     //             break;
+//     //         }
+//     //     }
+//     // }
+//     // sort(timelist, timelist + n);
+//     // for (int i = 22; i > 0; i--) {
+//     //     if (timelist[i] != 0) {
+//     //         cout << timelist[i];
+//     //         break;
+//     //     }
+//     // }
+//     return 0;
+// }
+
+// P1177 【模板】排序
+
 #include <iostream>
 
 using namespace std;
-
-int main() {
-    // 输入
-    int m = 0; // 工序数量
-    int n = 0; // 工件数量
-    cin >> m >> n;
-    int step[404] = {0}; // 工件顺序
-    for (int i = 0; i < (m * n); i++) {
-        cin >> step[i];
-    }
-    int machine[22][22] = {0}; // [工件号][工序所用机器]
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < m; j++) {
-            cin >> machine[i][j];
-        }
-    }
-    int time[22][22] = {0}; // [工件号][工序所用时间]
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < m; j++) {
-            cin >> time[i][j];
-        }
-    }
-    int maxtime = 0; // 所见过的最大时间
-    // 建表
-    int schedule[22][8000] = {0}; //[机器码][时间图]
-    // 遍历顺序表,逐个处理
-    for (int i = 0; i < (m * n); i++) {
-        int count = 0;
-        for (int j = 0; j < i; j++) {
-            if (step[j] == step[i]) {
-                count++; // 看目前为工序几:为数组下标值
-            }
-        }
-        if (count == 0) { // 工序1
-            // schedule里找位置
-            int t = 0;
-            for (int j = 0; j < 8000; j++) {
-                if (schedule[machine[step[i] - 1][0] - 1][j] == 0) {
-                    t++;
-                    if (t == time[step[i] - 1][0]) {
-                        for (int z = j - t + 1; z <= j; z++) {
-                            schedule[machine[step[i] - 1][0] - 1][z] = step[i];
-                            if (z > maxtime)
-                                maxtime = z;
-                        }
-                        break;
-                    }
-                }
-                if (schedule[machine[step[i] - 1][0] - 1][j] != 0) {
-                    t = 0;
-                }
-            }
-        } else { // 其他工序
-            // 遍历找之前工序最后出现的位置
-            int t1 = 0;                    // 最后出现的时间
-            for (int x = 0; x < 22; x++) { // 用来记录第几个机器
-                for (int j = 0; j < maxtime + 1; j++) {
-                    if (schedule[x][j] == step[i]) {
-                        if (j >= t1) {
-                            t1 = j;
-                        }
-                    }
-                }
-            }
-            // 找到最后出现的机器对应的工序
-            // for (int j = 0; j < 22; j++) {
-            //     if (machine[step[i] - 1][j] == count + 1) {
-            //         count = j; // 实际工序
-            //     }
-            // }
-            // 找位置
-            int t = 0;
-            for (int j = t1 + 1; j < 8000; j++) {
-                if (schedule[machine[step[i] - 1][count] - 1][j] == 0) {
-                    t++;
-                    if (t == time[step[i] - 1][count]) {
-                        for (int z = j - t + 1; z <= j; z++) {
-                            schedule[machine[step[i] - 1][count] - 1][z] = step[i];
-                            if (z > maxtime)
-                                maxtime = z;
-                        }
-                        break;
-                    }
-                }
-                if (schedule[machine[step[i] - 1][count] - 1][j] != 0) {
-                    t = 0;
-                }
-            }
-        }
-    }
-    // 输出
-    cout << maxtime + 1;
-    // int timelist[22] = {0};
-    // for (int i = 0; i < 22; i++) {
-    //     for (int j = 8000; j > 0; j--) {
-    //         if (schedule[i][j] != 0) {
-    //             timelist[i] = j;
-    //             break;
-    //         }
-    //     }
-    // }
-    // sort(timelist, timelist + n);
-    // for (int i = 22; i > 0; i--) {
-    //     if (timelist[i] != 0) {
-    //         cout << timelist[i];
-    //         break;
-    //     }
-    // }
-    return 0;
-}

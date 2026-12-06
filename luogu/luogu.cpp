@@ -974,6 +974,117 @@
 
 // P1177 【模板】排序
 
-#include <iostream>
+// #include <algorithm>
+// #include <iostream>
+//
+// using namespace std;
+//
+// int arr[110000] = {0};
+//
+// int main() {
+//     int N = 0;
+//     cin >> N;
+//     for (int i = 0; i < N; i++) {
+//         cin >> arr[i];
+//     }
+//     // for (int i = 0; i < N - 1; i++) {
+//     //     for (int j = 0; j < N - 1; j++) {
+//     //         if (arr[j] > arr[j + 1]) {
+//     //             int temp = arr[j + 1];
+//     //             arr[j + 1] = arr[j];
+//     //             arr[j] = temp;
+//     //         }
+//     //     }
+//     // }
+//     sort(arr, arr + N);
+//     for (int i = 0; i < N; i++) {
+//         cout << arr[i] << ' ';
+//     }
+//     return 0;
+// }
 
-using namespace std;
+// P2678 [NOIP 2015 提高组] 跳石头 ?
+//
+// 思路: 二分猜答案 d(最短步长), check(d) 验证能不能做到每步 >= d 且移走 <= M 块。
+
+// #include <iostream>
+//
+// using namespace std;
+//
+// int L = 0;             // 起点到终点
+// int N = 0;             // 中间石头数
+// int M = 0;             // 最多移走几块
+// int arr1[50005] = {0}; // arr1[0]=0 是起点, arr1[1..N] 是石头, arr1[N+1]=L 是终点
+//
+// // 猜 d 行不行: 从左往右贪心, 间距不到 d 的石头就移掉, 看总数超不超过 M
+// bool check(int d) {
+//     int last = 0; // 上一次落脚的位置
+//     int cnt = 0;  // 已经移走的块数
+//     for (int i = 1; i <= N + 1; i++) {
+//         if (arr1[i] - last < d) {
+//             cnt++; // 太近, 移掉这块
+//             // i == N+1 时移的是终点本身, 不允许; 此时等价于把最后落脚的那块石头
+//             // 也移掉, 同样记一次, 所以不用特判
+//         } else {
+//             last = arr1[i]; // 够远, 站上去
+//         }
+//     }
+//     // 想看每个 d 的判断过程, 把这行前面的 // 去掉
+//     // cout << "d=" << d << " 移走 " << cnt << " 块" << endl;
+//     return cnt <= M;
+// }
+//
+// int main() {
+//     cin >> L >> N >> M;
+//     for (int i = 1; i <= N; i++) {
+//         cin >> arr1[i];
+//     }
+//     arr1[N + 1] = L;
+//
+//     // 二分答案: 答案一定在 [0, L] 里; d 可行就往大试, 不行就往小试
+//     int l = 0;
+//     int r = L;
+//     while (l < r) {
+//         int mid = l + (r - l + 1) / 2; // 向上取整, 保证 l 能往前走
+//         if (check(mid)) {
+//             l = mid;
+//         } else {
+//             r = mid - 1;
+//         }
+//     }
+//     cout << l;
+//     return 0;
+// }
+
+// P1090 [NOIP 2004 提高组] 合并果子
+
+// #include <algorithm>
+// #include <iostream>
+//
+// using namespace std;
+//
+// int main() {
+//     // 输入
+//     int n = 0;
+//     cin >> n;
+//     int arr[50005] = {0};
+//     for (int i = 0; i < n; i++) {
+//         cin >> arr[i];
+//     }
+//     int cnt = n;
+//     long long count = 0;
+//     // 运行
+//     while (cnt != 1) {
+//         // 判断数组里还有多少个有效数字
+//         // 排序
+//         sort(arr, arr + cnt);
+//         // 取出两个相加
+//         arr[0] = arr[0] + arr[1];
+//         count = count + arr[0];
+//         arr[1] = arr[cnt - 1];
+//         cnt--;
+//     }
+//     // 输出
+//     cout << count;
+//     return 0;
+// }

@@ -1088,3 +1088,47 @@
 //     cout << count;
 //     return 0;
 // }
+
+// P3367 【模板】并查集
+
+// #include <iostream>
+//
+// using namespace std;
+//
+// int fa[200005];
+//
+// int find(int x) {
+//     if (fa[x] == x)
+//         return x;
+//     return fa[x] = find(fa[x]); // 顺手把沿途结点挂到根上
+// }
+//
+// void add(int x, int y) {
+//     int rx = find(x);
+//     int ry = find(y);
+//     if (rx != ry)
+//         fa[rx] = ry; // 一个根认另一个根当上级
+// }
+//
+// int main() {
+//     int n = 0, m = 0;
+//     cin >> n >> m;
+//     for (int i = 1; i <= n; i++)
+//         fa[i] = i; // 一开始每个人自己一组
+//
+//     for (int k = 0; k < m; k++) {
+//         int z = 0, x = 0, y = 0;
+//         cin >> z >> x >> y;
+//         if (z == 1) {
+//             add(x, y);
+//         } else {
+//             // 空2: 判断 x 和 y 是否同根, 输出 Y 或 N, 末尾加 '\n'
+//             if (find(x) == find(y)) {
+//                 cout << 'Y' << endl;
+//             } else {
+//                 cout << 'N' << endl;
+//             }
+//         }
+//     }
+//     return 0;
+// }

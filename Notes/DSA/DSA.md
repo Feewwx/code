@@ -2068,3 +2068,33 @@ ADT BinaryTree{
         - 如果2i+1>n,则结点i无右孩子;否则,其右孩子是结点2i+1
 
 - 存储结构
+    - 顺序存储结构
+        - 实现:按满二叉树的结点层次编号,依次存放二叉树中的数据元素
+
+            ```c
+            //二叉树顺序存储表示
+            #define MAXTSIZE 100
+            typedef TElemType SqBiTree[MAXTSIZE];
+            SqBiTree bt;
+            ```
+        - 最坏情况:深度为k的且只有k个结点的单支树需要长度为2^k-1的一维数组
+        - 特点:结点间关系蕴含在其存储位置中,浪费空间,适于存满二叉树和完全二叉树
+    - 链式存储结构
+        - 二叉链表
+
+            ```c
+            typedef struct BiNode{
+                TElemType data;
+                struct BiNode *lchild,*rchild; //左右孩子指针
+            }BiNode,*BiTree;
+            ```
+        - 三叉链表
+
+            ```c
+            typedef struct TriTNode{
+                TElemType data;
+                struct TriTNode *lchild,*parent,*rchild;
+            }TriTNode,*TriTree;
+            ```
+
+#### 2.2.2.3. 遍历二叉树和线索二叉树

@@ -2124,3 +2124,69 @@ ADT BinaryTree{
     }
     ```
 
+- 中序遍历
+    - 若二叉树为空则返回;否则先递归遍历左子树,再访问根结点,最后递归遍历右子树
+
+    ```c
+    Status InOrderTraverse(BiTree T) {
+        if (T == NULL) return OK;           // 空二叉树,递归出口
+        InOrderTraverse(T->lchild);         // 递归遍历左子树
+        visit(T);                           // 访问根结点
+        InOrderTraverse(T->rchild);         // 递归遍历右子树
+        return OK;
+    }
+    ```
+
+    - 非递归算法
+        - 用栈模拟递归:一路向左把根结点压栈,左子树走完就弹出栈顶访问,再转向它的右子树
+        - 循环条件是 `p || !StackEmpty(S)`:p 不为空说明还有左子树没走完;p 为空就出栈,栈也空了才结束
+        - 每个结点进栈一次、出栈一次,时间 O(n),空间 O(n)
+
+        ```c
+        Status InOrderTraverse(BiTree T) {
+            BiTree p, q; InitStack(S); p = T;
+            while (p || !StackEmpty(S)) {
+                if (p) {
+                    Push(S, p);                 //当前结点入栈,它的左子树还没访问
+                    p = p->lchild;              //一直往左走
+                } else {
+                    Pop(S, q);                  //左子树走到底了,弹出栈顶
+                    printf("%c", q->data);      //访问根结点
+                    p = q->rchild;              //转向右子树
+                }
+            }
+            return OK;
+        }
+        ```
+
+- 后序遍历
+    - 若二叉树为空则返回;否则先递归遍历左子树,再递归遍历右子树,最后访问根结点
+
+    ```c
+    Status PostOrderTraverse(BiTree T) {
+        if (T == NULL) return OK;           // 空二叉树,递归出口
+        PostOrderTraverse(T->lchild);        // 递归遍历左子树
+        PostOrderTraverse(T->rchild);        // 递归遍历右子树
+        visit(T);                           // 访问根结点
+        return OK;
+    }
+    ```
+
+- 层次遍历
+    - 用队列实现:根结点先入队,每次出队一个结点访问,再把它的左孩子、右孩子依次入队,直到队空
+
+    ```c
+    void LevelOrder(BTNode *b) {
+        BTNode *p;  SqQueue *qu;
+        InitQueue(qu);                  // 初始化队列
+        enQueue(qu, b);                 // 根结点指针进入队列
+        while (!QueueEmpty(qu)) {       // 队不为空, 则循环
+            deQueue(qu, p);             // 出队结点p
+            printf("%c ", p->data);     // 访问结点p
+            if (p->lchild != NULL) enQueue(qu, p->lchild);   // 有左孩子时将其进队
+            if (p->rchild != NULL) enQueue(qu, p->rchild);   // 有右孩子时将其进队
+        }
+    }
+    ```
+
+    - 这里 qu 是 `SqQueue *` 指针, 所以调用写 `InitQueue(qu)` 不带 `&`; 自己手写的队列函数参数是 `SqQueue &`, 传参时类型要对上
